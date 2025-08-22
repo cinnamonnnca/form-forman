@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>you know me 😆</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background-color: #9ad1ff;
+      color: #333;
+      text-align: center;
+      padding: 50px;
+    }
+    .box {
+      background-color: #eff8bc;
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+      max-width: 400px;
+      min-height: 200px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff9aa2;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: 1px solid #cccccc;
+    }
+    #yesButton {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="app">
+    <!-- Konten dinamis akan ditampilkan di sini -->
+  </div>
+
+  <script>
+    let page = 0;
+    const answers = [];
+    let userName = "";
+
+    const app = document.getElementById("app");
+
+    function renderPage() {
+      switch (page) {
+        case 0:
+          app.innerHTML = `
+            <h2>Haiii, sooo I know you as...(?)</h2>
+            <input type="text" id="nameInput" placeholder="aku manggil kamu siapa..." />
+            <br><br>
+            <button onclick="nextFromName()">Oke lanjutt</button>
+          `;
+          break;
+
+        case 1:
+          app.innerHTML = `
+            <h2>Trus, kalo kamu manggil aku siapa...?</h2>
+            <input type="text" id="thoughtInput" placeholder="Tulis di sini yak" />
+            <br><br>
+            <button onclick="nextFromThought()">Lets gooo</button>
+          `;
+          break;
+
+        case 2:
+          app.innerHTML = `
+            <h2>Aku tu gimana? </h2>
+            <button onclick="next('Baikkkkk bangettt ')">Baikkkkk bangettt 🥰</button>
+            <button onclick="next('Sabar nya MasyaAllah')">Sabar nya MasyaAllah 😇</button>
+            <button onclick="next('Rajin menabung')">Rajin menabung 🤩</button>
+            <button onclick="next('Baik lah pokoknya')">Pinterrr🤓</button>
+          `;
+          break;
+
+        case 3:
+          app.innerHTML = `
+            <h2>Aku pemarah ga? 😏</h2>
+            <div style="position: relative; height: 100px;">
+              <button id="yesButton" onmouseover="moveButton()" ontouchstart="moveButton()" onclick="moveButton()">Iya</button>
+
+              <button onclick="next('Tidak')">Tidakk dong</button>
+            </div>
+          `;
+          break;
+
+        case 4:
+          app.innerHTML = `
+            <h2>Kamu sayang aku gaaa?</h2>
+            <button onclick="next('Sayang lahhh ')">Sayang lahhh 💝</button>
+            <button onclick="next('Sayangggg')">Sayangggg ❤</button>
+            <button onclick="next('Sayang buangetttt')">Sayang buangetttt 💖</button>
+            
+          `;
+          break;
+
+        case 5:
+  app.innerHTML = `
+    <h2>Timakasiiii, ${userName}! 💖</h2>
+    <p>You make my dayyyy ✨🌼</p>
+    <p>Semoga harimu menyenangkan dan dikelilingi orang baikk!!! 🌸</p>
+    <p>Rorrrrr 🦖 </p>
+    <hr>
+    <h3>oiyaa terakhirr, kasih pesan untuk aku dungg 😳</h3>
+    <form action="https://formspree.io/f/myzprdob" method="POST">
+      <input type="hidden" name="Nama dia" value="${userName}" />
+      <input type="hidden" name="dia manggil aku " value="${answers[0]}" />
+      <input type="hidden" name="aku bagi dia " value="${answers[1]}" />
+      <input type="hidden" name="aku pemarah ga " value="${answers[2]}" />
+      <input type="hidden" name="dia sayang aku ga " value="${answers[3]}" />
+
+      <textarea name="pesan untuk aku " rows="4" placeholder="Tulis pesanmu di sini! apa aja bolehhh" style="width:90%; border-radius:10px; padding:10px;" required></textarea>
+      <br><br>
+      <button type="submit">Kirim 💌</button>
+    </form>
+  `;
+  break;
+
+
+      }
+    }
+
+    function nextFromName() {
+      const input = document.getElementById("nameInput").value.trim();
+      if (input === "") {
+        alert("Hehhh namanya diisi duluuu 😠");
+        return;
+      }
+      userName = input;
+      page++;
+      renderPage();
+    }
+
+    function nextFromThought() {
+      const input = document.getElementById("thoughtInput").value.trim();
+      if (input === "") {
+        alert("jawab duluuuu 😠");
+        return;
+      }
+      answers.push(input);
+      page++;
+      renderPage();
+    }
+
+    function next(answer) {
+      answers.push(answer);
+      page++;
+      renderPage();
+    }
+
+    function moveButton() {
+      const btn = document.getElementById("yesButton");
+      const maxX = 200;
+      const maxY = 60;
+      const randomX = Math.floor(Math.random() * maxX) - maxX/2;
+      const randomY = Math.floor(Math.random() * maxY) - maxY/2;
+      btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+    function sendMessage() {
+  const msg = document.getElementById("userMessage").value.trim();
+  if (msg === "") {
+    alert("Tulis sesuatu dulu donggg, apaaa gitu 😠");
+    return;
+  }
+
+  // Kamu bisa menyimpan pesan ini di array, console, atau kirim ke server (jika nanti mau)
+  console.log("Pesan dari user:", msg);
+
+  // Ganti tampilan setelah pesan dikirim
+  document.getElementById("userMessage").style.display = "none";
+  event.target.style.display = "none"; // sembunyikan tombol kirim
+  document.getElementById("thanksMessage").innerHTML = "<p>Pesanmu sudah terkirim! Makasih banyak ya! 💖</p>";
+}
+
+
+    // Jalankan halaman pertama
+    renderPage();
+  </script>
+
+</body>
+</html>
